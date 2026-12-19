@@ -1,0 +1,457 @@
+/* ==========================================================================
+   Stylesheet Khusus Cetak A4 (Laporan LPJ & Kuitansi)
+   Kop Organisasi PAC Nahdlatul Ulama Kecamatan Sumpiuh
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: #e6ece8;
+  font-family: 'Times New Roman', Times, 'Liberation Serif', Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.45;
+  color: #111;
+}
+
+.print-toolbar {
+  max-width: 210mm;
+  margin: 0 auto 14px;
+  background: #0d5c34;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgba(13, 92, 52, 0.22);
+}
+
+.print-toolbar-title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.print-toolbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.pt-btn:hover { background: rgba(255, 255, 255, 0.24); }
+.pt-btn-gold {
+  background: #d4a635;
+  border-color: #d4a635;
+  color: #122419;
+}
+.pt-btn-gold:hover { background: #c19426; }
+
+.paper {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: #fff;
+  padding: 14mm 15mm 16mm;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+}
+
+.paper.landscape {
+  width: 297mm;
+  min-height: 210mm;
+}
+
+.paper.kuitansi-paper {
+  width: 210mm;
+  min-height: auto;
+  padding: 12mm 14mm;
+  border: 1.5px solid #0d5c34;
+}
+
+/* Kop Organisasi */
+.kop-surat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 3px double #0d5c34;
+  position: relative;
+}
+
+.kop-surat::after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  border-bottom: 1px solid #0d5c34;
+}
+
+.kop-logo {
+  width: 24mm;
+  height: 24mm;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kop-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.kop-text {
+  flex: 1;
+  text-align: center;
+  padding-right: 12mm;
+}
+
+.kop-line1 {
+  font-size: 13pt;
+  font-weight: 700;
+  color: #0d5c34;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.kop-line2 {
+  font-size: 14pt;
+  font-weight: 700;
+  color: #093e23;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 1px 0 3px;
+}
+
+.kop-period {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #8c660e;
+  margin-bottom: 2px;
+}
+
+.kop-contact {
+  font-size: 9pt;
+  color: #222;
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* Judul Dokumen */
+.doc-title {
+  text-align: center;
+  margin: 18px 0 14px;
+}
+
+.doc-title h1 {
+  margin: 0;
+  font-size: 13pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: underline;
+  letter-spacing: 0.4px;
+}
+
+.doc-title p {
+  margin: 3px 0 0;
+  font-size: 10.5pt;
+  color: #222;
+}
+
+/* Ringkasan Saldo */
+.balance-grid {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+}
+
+.balance-grid td {
+  border: 1px solid #8ca898;
+  padding: 7px 10px;
+  vertical-align: top;
+  width: 25%;
+}
+
+.bal-label {
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #0d5c34;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.bal-value {
+  font-size: 11.5pt;
+  font-weight: 700;
+  margin-top: 2px;
+  color: #111;
+}
+
+.bal-value.in  { color: #0e6f3d; }
+.bal-value.out { color: #b02a1e; }
+
+.terbilang-box {
+  background: #f4f9f6;
+  border: 1px solid #9ab8a6;
+  border-left: 4px solid #0d5c34;
+  padding: 7px 11px;
+  font-size: 10pt;
+  margin-bottom: 14px;
+}
+
+/* Section Heading */
+.section-heading {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #0d5c34;
+  margin: 16px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #0d5c34;
+  text-transform: uppercase;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Tabel Cetak */
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+  margin-bottom: 10px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.report-table th {
+  background: #e6f2eb;
+  color: #093e23;
+  font-weight: 700;
+  border: 1px solid #7d9b8a;
+  padding: 5.5px 6px;
+  text-align: left;
+  font-size: 8.2pt;
+  text-transform: uppercase;
+}
+
+.report-table td {
+  border: 1px solid #9ab0a3;
+  padding: 5px 6px;
+  vertical-align: top;
+}
+
+.report-table tfoot td, .report-table tfoot th {
+  background: #eef6f1;
+  border: 1px solid #7d9b8a;
+  font-weight: 700;
+  padding: 5.5px 6px;
+}
+
+.report-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.report-table .center {
+  text-align: center;
+}
+
+.two-col-recap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Tanda Tangan Digital */
+.sign-section {
+  margin-top: 24px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.sign-date {
+  text-align: right;
+  margin-bottom: 8px;
+  font-size: 10.5pt;
+}
+
+.sign-grid {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+.sign-grid td {
+  width: 50%;
+  text-align: center;
+  vertical-align: top;
+  padding: 4px 16px;
+}
+
+.sign-role {
+  font-size: 10.5pt;
+  margin: 0;
+}
+
+.sign-title {
+  font-size: 10.5pt;
+  font-weight: 700;
+  margin: 2px 0 4px;
+}
+
+.sign-image-box {
+  height: 22mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.sign-image-box img {
+  max-height: 21mm;
+  max-width: 52mm;
+  object-fit: contain;
+}
+
+.sign-name {
+  font-weight: 700;
+  text-decoration: underline;
+  font-size: 10.8pt;
+  margin: 0;
+}
+
+.sign-nia {
+  font-size: 9pt;
+  color: #333;
+  margin: 2px 0 0;
+}
+
+.doc-meta-foot {
+  margin-top: 18px;
+  padding-top: 6px;
+  border-top: 1px dashed #b4c5bb;
+  font-size: 8pt;
+  color: #555;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Kuitansi Satuan */
+.kuitansi-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #9ab0a3;
+}
+
+.kuitansi-badge {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  border: 1.5px solid #0d5c34;
+  color: #0d5c34;
+  background: #eaf5ef;
+}
+
+.kuitansi-badge.out {
+  border-color: #b02a1e;
+  color: #b02a1e;
+  background: #fdecea;
+}
+
+.kuitansi-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 14px;
+  font-size: 11pt;
+}
+
+.kuitansi-table td {
+  padding: 6px 4px;
+  vertical-align: top;
+}
+
+.kuitansi-table td.label {
+  width: 34%;
+  font-weight: 700;
+}
+
+.kuitansi-table td.sep {
+  width: 3%;
+}
+
+.kuitansi-amount-box {
+  display: inline-block;
+  padding: 8px 18px;
+  background: #eaf5ef;
+  border: 2px solid #0d5c34;
+  font-size: 14pt;
+  font-weight: 800;
+  color: #093e23;
+  transform: skewX(-8deg);
+  margin: 6px 0 10px;
+}
+
+.kuitansi-amount-box span {
+  display: inline-block;
+  transform: skewX(8deg);
+}
+
+.kuitansi-amount-box.out {
+  background: #fdecea;
+  border-color: #b02a1e;
+  color: #8c1f15;
+}
+
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+  }
+  .print-toolbar {
+    display: none !important;
+  }
+  .paper {
+    width: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border: 0;
+  }
+  .paper.kuitansi-paper {
+    padding: 8mm 10mm;
+    border: 1.5px solid #0d5c34;
+  }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+}
